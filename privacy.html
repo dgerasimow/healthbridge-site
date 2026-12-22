@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy | HealthBridge</title>
+  <meta name="description" content="Read how HealthBridge accesses Google Health data, stores it on Windows and handles optional report sharing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#08786d"/>
+        <path d="M5 20h7l4-10 5 16 3-6h7" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>HealthBridge
+    </a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="privacy.html" aria-current="page">Privacy Policy</a></nav>
+  </header>
+  <main>
+    <article>
+      <p class="label">HealthBridge for Windows</p>
+      <h1>Privacy Policy</h1>
+      <p>Last updated <time datetime="2026-12-23">December 23, 2026</time></p>
+      <p class="lead">HealthBridge is a personal Windows utility. It reads Fitbit records from Google Health and creates reports on your PC so you can review your health and activity over time.</p>
+
+      <h2>What HealthBridge reads</h2>
+      <p>HealthBridge requests three read-only permissions from Google Health API v4. These permissions cover categories of data. The records available depend on your device, account and permissions.</p>
+      <ul>
+        <li><strong>Activity and fitness</strong> covers steps, distance, calories burned and workouts for activity totals and exercise trends.<br /><code>https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly</code></li>
+        <li><strong>Health metrics and measurements</strong> covers heart rate, resting heart rate, heart rate variability (HRV), blood oxygen saturation (SpO₂), respiratory rate, skin temperature and weight for tracking changes over time.<br /><code>https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly</code></li>
+        <li><strong>Sleep</strong> covers sleep duration and stages for comparing sleep patterns across nights.<br /><code>https://www.googleapis.com/auth/googlehealth.sleep.readonly</code></li>
+      </ul>
+      <p>Records can also include timestamps, record identifiers, source and device information. HealthBridge uses these to organize readings by date and distinguish records. Raw responses may contain more detail than a report shows.</p>
+
+      <h2>Google authorization</h2>
+      <p>HealthBridge opens Google's OAuth 2.0 sign-in and consent flow in your browser. You choose an account and review the requested permissions. Google handles your password. If you approve access, Google returns an authorization code through a local callback. HealthBridge exchanges it for tokens and uses HTTPS to request data from Google.</p>
+      <p>An access token allows reads within the granted permissions. A refresh token lets the utility renew access without another sign-in while the grant remains valid. Denying access limits the corresponding reports. HealthBridge cannot add, edit or delete your Google Health records.</p>
+
+      <h2>Local storage and security</h2>
+      <p>HealthBridge has no developer-operated cloud backend or separate user account. The following paths are relative to your local HealthBridge folder.</p>
+      <ul>
+        <li><code>data/raw/</code> stores raw API responses when exported.</li>
+        <li><code>data/health.db</code> is the SQLite database containing health records, summaries and synchronization history.</li>
+        <li><code>data/reports/</code> contains aggregated JSON reports.</li>
+        <li><code>secrets/client_secret.json</code> holds the desktop OAuth client configuration. Access and refresh tokens are stored separately in Windows Credential Manager through the keyring library.</li>
+      </ul>
+      <p>Windows permissions restrict access to the data and secrets folders. SQLite and JSON files have no built-in file encryption in HealthBridge. Anyone with sufficient access to your files could read them. Use disk encryption such as BitLocker and protect any copies separately.</p>
+      <p>Built-in backups and diagnostic logs are planned features. Credentials are excluded from reports and the public site and must be kept out of logs and backups. Avoid syncing these folders to shared storage.</p>
+
+      <h2 id="sharing">Optional sharing with ChatGPT</h2>
+      <p>You can review reports locally without ChatGPT. If you paste or upload a selected report to ChatGPT, or configure a separate automation to send it, the content leaves your PC. An automation may send future reports without asking each time. Google authorization alone does not enable or authorize this transfer.</p>
+      <p>OpenAI, the provider of ChatGPT, may process the entire submitted file or text, including dates, measurements, sleep and exercise summaries, trends, identifiers present in the file, file names and your prompts. An automation provider may also receive or retain content that passes through it.</p>
+      <p>Review each field and share only what is needed. Never include credentials or the full database. Check the destination, schedule and permissions of any automation. Review OpenAI's <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">data controls</a> and <a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt">retention rules</a>. Depending on the service and settings, content may be retained, reviewed or used to improve models.</p>
+      <p><strong>Limits on integrations.</strong> Google’s Limited Use rules extend to summaries and de-identified data. A HealthBridge integration may transfer data for personal analysis only with your consent and for a clearly visible, permitted feature. It must prevent unrelated reuse, including general model training, and restrict human access to cases Google permits. If these conditions cannot be ensured, keep the reports local and do not enable the transfer.</p>
+
+      <h2>Use of Google data</h2>
+      <p>HealthBridge will follow the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> and the <a href="https://developers.google.com/health/policies/health-api-developer-user-data-policy">Google Health API Developer and User Data Policy</a>, including their Limited Use requirements, when using or transferring Google data.</p>
+      <p>HealthBridge does not sell data, use it for advertising or credit decisions, or provide it to data brokers. The developer has no remote access to your local database through HealthBridge.</p>
+
+      <h2>Retention, revocation and deletion</h2>
+      <p>Local records and exports have no fixed expiration. They can remain until you remove them, even after uninstalling the utility, revoking access or closing your Google account. Deleting a local copy leaves the original Google records intact.</p>
+      <ol>
+        <li>Stop HealthBridge sync tasks and any report-sharing automation. Open <a href="https://myaccount.google.com/connections">Google Account connections</a>, choose HealthBridge and remove its access to prevent future reads.</li>
+        <li>Run the HealthBridge <code>auth logout</code> command to clear local tokens. If necessary, remove the HealthBridge entry under Windows Credential Manager → Windows Credentials. For a full removal, delete the local OAuth client configuration too.</li>
+        <li>Close the utility. Delete the contents of <code>data/raw/</code> and <code>data/reports/</code>, the database <code>data/health.db</code> and any associated journal, WAL and SHM files. Empty the Recycle Bin.</li>
+        <li>Remove any copies in <code>data/backups/</code> and logs in <code>data/logs/</code> if present. Check external drives, synced folders, version history and system backups. Remove copies there or use the backup provider’s retention controls.</li>
+        <li>Separately delete shared chats and saved files in ChatGPT, including any Library or project copies. Clear automation histories and copies held by other providers. Their own retention rules apply. Local deletion cannot recall sent reports.</li>
+      </ol>
+
+      <h2>This website and contact</h2>
+      <p>This static site has no upload form, analytics, tracking scripts or site-set cookies. GitHub Pages hosts the site and may process connection information such as your IP address under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+      <p>For privacy questions or help with deletion, email the developer at <a href="mailto:danilgerasimovsteam@gmail.com">danilgerasimovsteam@gmail.com</a>. Please leave health records, reports and credentials out of your message.</p>
+    </article>
+  </main>
+  <footer><span>HealthBridge · Developer contact</span><a href="mailto:danilgerasimovsteam@gmail.com">danilgerasimovsteam@gmail.com</a></footer>
+</body>
+</html>

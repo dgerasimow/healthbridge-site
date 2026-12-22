@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HealthBridge | Personal Fitbit reports for Windows</title>
+  <meta name="description" content="Review your Fitbit activity, sleep and health trends in local reports on Windows with HealthBridge." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#08786d"/>
+        <path d="M5 20h7l4-10 5 16 3-6h7" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>HealthBridge
+    </a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="privacy.html">Privacy Policy</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="label">Personal Windows utility</p>
+        <h1>HealthBridge</h1>
+        <p class="lead">Turn your Fitbit data into local reports. Explore how your sleep, activity and heart rate change over time.</p>
+        <a class="button" href="privacy.html">Read the Privacy Policy <span aria-hidden="true">→</span></a>
+      </div>
+      <svg class="scene" viewBox="0 0 520 350" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#9adcd2"/><stop offset=".65" stop-color="#fff4cd"/>
+          </linearGradient>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="#87d4be"/><stop offset="1" stop-color="#208d86"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h520v350H0z"/>
+        <circle cx="345" cy="106" r="58" fill="#fff9db"/>
+        <path fill="#95cbbc" d="M0 123Q65 98 170 161T370 153T520 114V235H0Z"/>
+        <path fill="#56aea5" d="M0 91C98 113 191 207 270 207S422 139 520 145V242H0Z"/>
+        <path fill="#238780" d="M0 144Q80 158 195 226H0M520 161Q449 163 364 226H520"/>
+        <path fill="url(#water)" d="M0 222H520V350H0Z"/>
+        <path stroke="#e1f9d8" opacity=".7" stroke-width="3" stroke-linecap="round" d="M279 231h87m-55 10h79m-101 12h54m-32 13h60m-112 15h48m20 17h27m-96 15h36"/>
+        <g fill="none" stroke="#104f53">
+          <path stroke-width="9" d="M127 84V260M399 84V260M0 201H520"/>
+          <path stroke-width="4" d="M-10 173Q80 163 127 93Q263 259 399 93Q446 163 530 173"/>
+          <path stroke-width="2" d="M59 155v46m34-70v70m68-72v72m34-46v46m34-30v30m34-25v25m34-30v30m34-46v46m34-72v72m68-70v70m34-46v46"/>
+        </g>
+        <path fill="#105e60" d="M0 192Q112 211 201 275L0 312ZM520 192Q441 210 366 269L520 297Z"/>
+        <path fill="#073f45" d="M0 218Q132 241 284 350H0ZM520 215Q471 223 351 350H520Z"/>
+        <path stroke="#baf7cb" stroke-width="4" stroke-linejoin="round" fill="none" d="M0 285h52l11-16 11 29 17-63 18 78 14-38 9 10h48"/>
+        <circle cx="180" cy="285" r="6" fill="#baf7cb"/>
+      </svg>
+    </section>
+    <section class="flow">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div><h3>Connect Fitbit</h3><p>Sign in with Google and grant read-only access through OAuth 2.0. HealthBridge reads your records via Google Health API v4 and cannot change them.</p></div>
+        <div><h3>Review local reports</h3><p>HealthBridge saves records in SQLite on your PC and creates JSON summaries. It has no cloud backend of its own.</p></div>
+        <div><h3>Choose what to share</h3><p>You can provide a selected report to ChatGPT for personal analysis, manually or through automation you configure. <a href="privacy.html#sharing">Review sharing limits</a>.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>HealthBridge · Developer contact</span><a href="mailto:danilgerasimovsteam@gmail.com">danilgerasimovsteam@gmail.com</a></footer>
+</body>
+</html>
